@@ -190,6 +190,28 @@
   </header>
 
   <main id="main">
+    <script>
+      // Old WordPress URLs -> new pages. Apache does this with 301s in .htaccess;
+      // hosts that ignore .htaccess (GitHub Pages) serve this page instead, so redirect here.
+      (function () {
+        var p = location.pathname.toLowerCase().replace(/\/+$/, '');
+        var map = [
+          [/^\/facility\/melting-facility$/, '/facility/#melting'],
+          [/^\/facility\/heat-treatment-furnace-facility$/, '/facility/#heat-treatment'],
+          [/^\/facility\/core-and-mould-making$/, '/facility/#moulding'],
+          [/^\/facility\/(shot-blasting|fettling)-facility$/, '/facility/#fettling'],
+          [/^\/category_project(\/|$)/, '/facility/'],
+          [/^\/products\/valve/, '/products/#valves'],
+          [/^\/products\/(steel-castings|page(\/|$))/, '/products/'],
+          [/^\/process$/, '/facility/#process-flow'],
+          [/^\/faqs?$/, '/about-us/#faq'],
+          [/^\/wp-(admin|login\.php|content\/uploads)/, '/']
+        ];
+        for (var i = 0; i < map.length; i++) {
+          if (map[i][0].test(p)) { location.replace(map[i][1]); return; }
+        }
+      })();
+    </script>
     <section class="page-hero on-dark">
       <div class="page-hero-media"><img src="/assets/img/plant-aerial-1280.webp" width="1280" height="582" alt=""></div>
       <div class="container">
