@@ -1,6 +1,6 @@
 # granstech.com
 
-Official website of GransTech (formerly Anugraha Castings). Plain static HTML/CSS/JS, so it runs on any web host with no server code or database.
+Official website of GransTech. Plain static HTML/CSS/JS, so it runs on any web host with no server code or database.
 
 ## Structure
 
